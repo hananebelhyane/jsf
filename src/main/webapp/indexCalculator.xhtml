@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+<h:body>
+
+<h2>Calculator</h2>
+
+<h:form>
+
+Number 1
+<h:inputText value="#{calculatorBean.operand1}"/>
+
+<br/><br/>
+
+Number 2
+<h:inputText value="#{calculatorBean.operand2}"/>
+
+<br/><br/>
+
+Operator
+
+<h:selectOneMenu value="#{calculatorBean.operator}">
+<f:selectItem itemLabel="+" itemValue="+"/>
+<f:selectItem itemLabel="-" itemValue="-"/>
+<f:selectItem itemLabel="*" itemValue="*"/>
+<f:selectItem itemLabel="/" itemValue="/"/>
+</h:selectOneMenu>
+
+<br/><br/>
+
+<h:commandButton value="Calculate"
+action="#{calculatorBean.calculate}"/>
+
+<br/><br/>
+
+Result : #{calculatorBean.result}
+
+</h:form>
+    <h:form>
+
+        <h:commandButton value="FR"
+                         action="#{localeBean.changeToFR}"/>
+
+        <h:commandButton value="EN"
+                         action="#{localeBean.changeToEN}"/>
+
+        <h:commandButton value="AR"
+                         action="#{localeBean.changeToAR}"/>
+
+    </h:form>
+
+</h:body>
+</html>

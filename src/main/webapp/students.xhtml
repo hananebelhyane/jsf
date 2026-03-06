@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+<h:head>
+    <title>Gestion des Étudiants</title>
+    <style>
+        body {
+            font-family: Arial;
+            margin: 20px;
+            background-color: #f5f5f5;
+        }
+        h2 {
+            color: #333;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background-color: white;
+        }
+        th {
+            background-color: #af4c7a;
+            color: white;
+            padding: 10px;
+        }
+        td {
+            padding: 8px;
+            border: 1px solid #ddd;
+        }
+        input[type="text"] {
+            width: 95%;
+            padding: 5px;
+        }
+        button, input[type="submit"] {
+            padding: 5px 10px;
+            margin: 2px;
+            cursor: pointer;
+        }
+        .btn-edit { background-color: #dbacc2; color: white; border: none; }
+        .btn-save { background-color: #af4c7a; color: white; border: none; }
+        .btn-cancel { background-color: #f44336; color: white; border: none; }
+        .btn-delete { background-color: #f72e8d; color: white; border: none; }
+        .form-panel {
+            background: white;
+            padding: 20px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+    </style>
+</h:head>
+
+<h:body>
+
+    <!-- Formulaire d'ajout -->
+    <div class="form-panel">
+        <h2>Ajouter un étudiant</h2>
+        <h:form>
+            <h:panelGrid columns="2" cellpadding="5">
+                <h:outputLabel value="Nom :" for="nom"/>
+                <h:inputText id="nom" value="#{studentBean.newStudent.nom}" required="true"/>
+
+                <h:outputLabel value="Prénom :" for="prenom"/>
+                <h:inputText id="prenom" value="#{studentBean.newStudent.prenom}" required="true"/>
+
+                <h:outputLabel value="Email :" for="email"/>
+                <h:inputText id="email" value="#{studentBean.newStudent.email}" required="true"/>
+
+                <h:outputLabel value="CNE :" for="cne"/>
+                <h:inputText id="cne" value="#{studentBean.newStudent.cne}" required="true"/>
+            </h:panelGrid>
+            <br/>
+            <h:commandButton value="Ajouter" action="#{studentBean.addStudent}"
+                             styleClass="btn-save"/>
+        </h:form>
+    </div>
+
+    <!-- Liste des étudiants -->
+    <h2>Liste des étudiants</h2>
+
+    <h:form>
+        <h:dataTable value="#{studentBean.students}" var="s" border="1"
+                     rendered="#{not empty studentBean.students}">
+
+            <!-- Colonne Nom -->
+            <h:column>
+                <f:facet name="header">Nom</f:facet>
+                <h:outputText rendered="#{studentBean.selectedStudent != s}"
+                              value="#{s.nom}"/>
+                <h:inputText rendered="#{studentBean.selectedStudent == s}"
+                             value="#{s.nom}"/>
+            </h:column>
+
+            <!-- Colonne Prénom -->
+            <h:column>
+                <f:facet name="header">Prénom</f:facet>
+                <h:outputText rendered="#{studentBean.selectedStudent != s}"
+                              value="#{s.prenom}"/>
+                <h:inputText rendered="#{studentBean.selectedStudent == s}"
+                             value="#{s.prenom}"/>
+            </h:column>
+
+            <!-- Colonne Email -->
+            <h:column>
+                <f:facet name="header">Email</f:facet>
+                <h:outputText rendered="#{studentBean.selectedStudent != s}"
+                              value="#{s.email}"/>
+                <h:inputText rendered="#{studentBean.selectedStudent == s}"
+                             value="#{s.email}"/>
+            </h:column>
+
+            <!-- Colonne CNE -->
+            <h:column>
+                <f:facet name="header">CNE</f:facet>
+                <h:outputText rendered="#{studentBean.selectedStudent != s}"
+                              value="#{s.cne}"/>
+                <h:inputText rendered="#{studentBean.selectedStudent == s}"
+                             value="#{s.cne}"/>
+            </h:column>
+
+            <!-- Colonne Actions -->
+            <h:column>
+                <f:facet name="header">Actions</f:facet>
+
+                <!-- Mode lecture : boutons Edit et Delete -->
+                <h:commandButton rendered="#{studentBean.selectedStudent != s}"
+                                 value="Modifier"
+                                 action="#{studentBean.editStudent(s)}"
+                                 styleClass="btn-edit"/>
+
+                <!-- Mode édition : boutons Save et Cancel -->
+                <h:commandButton rendered="#{studentBean.selectedStudent == s}"
+                                 value="Sauvegarder"
+                                 action="#{studentBean.updateStudent}"
+                                 styleClass="btn-save"/>
+
+                <h:commandButton rendered="#{studentBean.selectedStudent == s}"
+                                 value="Annuler"
+                                 action="#{studentBean.cancelEdit}"
+                                 styleClass="btn-cancel"/>
+
+                <!-- Bouton Delete toujours visible -->
+                <h:commandButton value="Supprimer"
+                                 action="#{studentBean.deleteStudent(s)}"
+                                 styleClass="btn-delete"
+                                 onclick="return confirm('Voulez-vous vraiment supprimer cet étudiant ?');"/>
+            </h:column>
+
+        </h:dataTable>
+
+        <!-- Message si aucun étudiant -->
+        <h:outputText rendered="#{empty studentBean.students}"
+                      value="Aucun étudiant enregistré."
+                      style="color: gray; font-style: italic;"/>
+    </h:form>
+
+</h:body>
+</html>
